@@ -16,7 +16,7 @@ public:
 };
 
 // ============ Ingredient (inherits Item) ============
-class Ingredient : public Item {     // price = cost of one unit
+class Ingredient : public Item {     
 private:
     double qty;
 public:

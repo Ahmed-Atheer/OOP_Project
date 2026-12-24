@@ -29,7 +29,7 @@ public:
 // ============ MenuItem (inherits Item) ============
 class MenuItem : public Item {
 private:
-    vector<Ingredient*> parts;       // aggregation
+    vector<Ingredient*> parts;       
     vector<double> amounts;
     int sold;
 public:
@@ -74,7 +74,7 @@ public:
 class Restaurant {
 private:
     string name;
-    vector<Ingredient*> stock;       // composition
+    vector<Ingredient*> stock;       
     vector<MenuItem*> menu;
     vector<Invoice*> orders;
     int nextId, invoices;
@@ -163,7 +163,7 @@ Invoice::Invoice(int i) : id(i), discountRate(0), taxRate(0.05) {}
 
 void Invoice::addLine(string n, int q, double p) {
     for (int i = 0; i < (int)names.size(); i++)
-        if (names[i] == n) { qtys[i] += q; return; }   // same item: just add quantity
+        if (names[i] == n) { qtys[i] += q; return; }   
     names.push_back(n);
     qtys.push_back(q);
     prices.push_back(p);
@@ -285,7 +285,7 @@ void Restaurant::showStock() {
 
 // ---------- NEW ORDER ----------
 void Restaurant::takeOrder() {
-    Invoice* inv = new Invoice(nextId);      // number is given by the system
+    Invoice* inv = new Invoice(nextId);      
     char more;
     do {
         showMenu();
@@ -315,8 +315,8 @@ void Restaurant::takeOrder() {
         if (d == 'y' || d == 'Y') inv->setDiscountRate(0.10);
     }
     inv->print();
-    orders.push_back(inv);                   // order is saved
-    nextId++;                                // number is used only when saved
+    orders.push_back(inv);                   
+    nextId++;                                
     addFinancials(inv);
     invoices++;
 }
@@ -354,7 +354,7 @@ void Restaurant::cancelOrder() {
 
     removeFinancials(inv);
     for (int i = 0; i < inv->getLinesCount(); i++)
-        menu[findItem(inv->getName(i))]->cancel(inv->getQty(i));   // stock comes back
+        menu[findItem(inv->getName(i))]->cancel(inv->getQty(i));   
     invoices--;
     delete inv;
     orders.erase(orders.begin() + idx);
@@ -369,7 +369,7 @@ void Restaurant::editOrder() {
     if (idx == -1) { cout << "Order not found.\n"; return; }
     Invoice* inv = orders[idx];
 
-    removeFinancials(inv);        // take the old order out of today's totals
+    removeFinancials(inv);        
     int ch;
     do {
         inv->print();
@@ -420,7 +420,7 @@ void Restaurant::editOrder() {
         }
     } while (ch != 0 && !inv->isEmpty());
 
-    if (inv->isEmpty()) {         // everything removed = order cancelled
+    if (inv->isEmpty()) {         
         delete inv;
         orders.erase(orders.begin() + idx);
         invoices--;
@@ -428,14 +428,14 @@ void Restaurant::editOrder() {
         return;
     }
 
-    // discount rule is checked again after the changes
+    
     if (inv->subtotal() < 50) inv->setDiscountRate(0);
     else if (inv->getDiscountRate() == 0) {
         char d;
         cout << "Eligible for 10% discount. Apply? (y/n): "; cin >> d;
         if (d == 'y' || d == 'Y') inv->setDiscountRate(0.10);
     }
-    addFinancials(inv);           // put the updated order back in the totals
+    addFinancials(inv);           
     cout << "Order updated.";
     inv->print();
 }

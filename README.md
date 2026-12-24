@@ -74,37 +74,4 @@
 
 <br>
 
----
 
-<br>
-
-## ▶️ How to Run
-
-<br>
-
-### Using g++
-
-```bash
-g++ main.cpp -o burgerhouse
-./burgerhouse
-```
-
-<br>
-
-### Using Code::Blocks
-
-### Open `main.cpp`, then press **F9**.
-
-<br>
-
----
-
-<br>
-
-## ⚠️ Known Limitations
-
-<br>
-
-### • Data is not saved after the program closes.
-
-### • Entering a letter instead of a number can end the program.
